@@ -1,0 +1,25 @@
+{
+  "name": "farflow-query",
+  "version": "1.1.0",
+  "description": "Safe local MCP server for PostgreSQL, MySQL, SQLite, DuckDB, Redis, MongoDB, ClickHouse, SQL Server, Oracle, and Turso. Read-only by default with PII redaction and local audit log.",
+  "author": {
+    "name": "Farflow Technology Limited",
+    "url": "https://farflow.io/query/"
+  },
+  "homepage": "https://farflow.io/query/mcp.html",
+  "repository": "https://github.com/farflow-io/farflow-query-mcp",
+  "license": "MIT",
+  "keywords": [
+    "mcp",
+    "database",
+    "sql",
+    "postgres",
+    "mysql",
+    "sqlite",
+    "duckdb",
+    "redis",
+    "mongodb",
+    "clickhouse"
+  ],
+  "mcpServers": "./.mcp.json"
+}
