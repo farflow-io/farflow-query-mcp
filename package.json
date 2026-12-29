@@ -1,0 +1,36 @@
+{
+  "name": "@farflow/query-mcp",
+  "mcpName": "io.farflow/query",
+  "version": "1.1.0",
+  "description": "Zero-dependency stdio MCP launcher for the native Farflow Query database client (read-only by default, OS Keychain credentials, PII redaction, local audit log).",
+  "type": "module",
+  "license": "MIT",
+  "homepage": "https://farflow.io/query/mcp.html",
+  "bin": {
+    "farflow-query-mcp": "bin/farflow-query-mcp.mjs"
+  },
+  "files": [
+    "bin",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "sql",
+    "database",
+    "postgres",
+    "mysql",
+    "sqlite",
+    "duckdb",
+    "redis",
+    "mongodb",
+    "farflow-query"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/farflow-io/farflow-query-mcp.git"
+  }
+}
