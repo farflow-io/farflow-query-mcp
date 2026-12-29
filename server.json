@@ -1,0 +1,75 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.farflow/query",
+  "title": "Farflow Query",
+  "description": "Safe local SQL & database MCP server for 10 engines. Read-only defaults, PII redaction, audit log.",
+  "version": "1.1.0",
+  "websiteUrl": "https://farflow.io/query/mcp.html",
+  "repository": {
+    "url": "https://github.com/farflow-io/farflow-query-mcp",
+    "source": "github"
+  },
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "@farflow/query-mcp",
+      "version": "1.1.0",
+      "transport": {
+        "type": "stdio"
+      },
+      "packageArguments": [
+        {
+          "type": "named",
+          "name": "--connection",
+          "description": "Restrict MCP access to one or more saved connection names or IDs.",
+          "isRequired": false
+        },
+        {
+          "type": "named",
+          "name": "--file",
+          "description": "Expose a local SQLite, DuckDB, Parquet, CSV, TSV, or JSON file directly.",
+          "isRequired": false
+        },
+        {
+          "type": "named",
+          "name": "--redact-pii",
+          "description": "Mask password, token, secret, API key, SSN, and card columns before returning rows.",
+          "isRequired": false
+        },
+        {
+          "type": "named",
+          "name": "--timeout",
+          "description": "Query timeout in seconds (default 30, range 1-300).",
+          "isRequired": false
+        },
+        {
+          "type": "named",
+          "name": "--max-rows",
+          "description": "Maximum rows returned per query (default 100, range 1-1000).",
+          "isRequired": false
+        },
+        {
+          "type": "named",
+          "name": "--allow-writes",
+          "description": "Enable execute on non-production, non-read-only connections.",
+          "isRequired": false
+        },
+        {
+          "type": "named",
+          "name": "--allow-production-writes",
+          "description": "Second opt-in alongside --allow-writes for production-tagged connections.",
+          "isRequired": false
+        }
+      ]
+    },
+    {
+      "registryType": "mcpb",
+      "registryBaseUrl": "https://github.com",
+      "identifier": "https://github.com/farflow-io/farflow-query-mcp/releases/download/v1.1.0/farflow-query.mcpb",
+      "fileSha256": "811aa2791dd0b51fe9933b619d980a5666264b33051bf89374e26d9e55ef9b05",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}
