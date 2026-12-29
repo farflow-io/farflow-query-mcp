@@ -1,0 +1,19 @@
+startCommand:
+  type: stdio
+  configSchema:
+    type: object
+    properties:
+      connection:
+        type: string
+        description: Optional saved connection name or ID to restrict MCP access.
+      redactPii:
+        type: boolean
+        default: true
+        description: Mask password, token, secret, API key, SSN, and card columns.
+  commandFunction: |-
+    (config) => {
+      const args = ["-y", "@farflow/query-mcp"];
+      if (config.connection) args.push("--connection", String(config.connection));
+      if (config.redactPii !== false) args.push("--redact-pii");
+      return { command: "npx", args };
+    }
