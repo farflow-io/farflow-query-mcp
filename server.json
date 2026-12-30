@@ -3,7 +3,7 @@
   "name": "io.farflow/query",
   "title": "Farflow Query",
   "description": "Safe local SQL & database MCP server for 10 engines. Read-only defaults, PII redaction, audit log.",
-  "version": "1.1.0",
+  "version": "1.1.2",
   "websiteUrl": "https://farflow.io/query/mcp.html",
   "repository": {
     "url": "https://github.com/farflow-io/farflow-query-mcp",
@@ -13,7 +13,7 @@
     {
       "registryType": "npm",
       "identifier": "@farflow/query-mcp",
-      "version": "1.1.0",
+      "version": "1.1.2",
       "transport": {
         "type": "stdio"
       },

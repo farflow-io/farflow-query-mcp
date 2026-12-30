@@ -1,12 +1,12 @@
-# Farflow Query MCP Server
+# @farflow/query-mcp
 
-Safe, read-only-by-default local **Model Context Protocol (MCP)** launcher and plugin for **Farflow Query** — letting **Claude Code**, **Claude Desktop**, **Cursor**, **VS Code**, and **Windsurf** inspect schemas and query your saved databases over local `stdio`.
+Safe, read-only-by-default local **Model Context Protocol (MCP)** launcher for **Farflow Query** — letting **Claude Code, OpenAI Codex CLI, Gemini CLI, Cursor, VS Code (GitHub Copilot), Windsurf, Claude Desktop, Cline, Roo Code, Zed, Antigravity**, and any standard stdio MCP client inspect schemas and query your saved databases over local `stdio`.
 
 - **Homepage & Docs:** https://farflow.io/query/mcp.html
 - **npm package:** https://www.npmjs.com/package/@farflow/query-mcp
 - **Official MCP Registry:** `io.farflow/query`
 
-> This repository hosts only the MIT-licensed MCP launcher, Claude plugin metadata, MCP Registry manifest, and `.mcpb` Desktop Extension bundle. The native Farflow Query desktop app (macOS, Windows, Linux) is available at https://farflow.io/query/#download.
+> Requires the native **Farflow Query** desktop app (macOS, Windows, Linux) from https://farflow.io/query/#download (or set `FARFLOW_QUERY_BIN`).
 
 ## Supported Database Engines (10)
 
@@ -20,10 +20,16 @@ PostgreSQL, MySQL / MariaDB, SQLite, DuckDB (plus instant Parquet/CSV/TSV/JSON p
 npx -y @farflow/query-mcp --redact-pii
 ```
 
+With options:
+
+```bash
+npx -y @farflow/query-mcp --connection "Dev Postgres" --redact-pii --timeout 15
+```
+
 ### One-Click Install
 
 - **Cursor:** `cursor://anysphere.cursor-deeplink/mcp/install?name=farflow-query&config=eyJjb21tYW5kIjoibnB4IiwiYXJncyI6WyIteSIsIkBmYXJmbG93L3F1ZXJ5LW1jcCIsIi0tcmVkYWN0LXBpaSJdfQ%3D%3D`
-- **VS Code:** `vscode:mcp/install?%7B%22name%22%3A%22farflow-query%22%2C%22command%22%3A%22npx%22%2C%22args%22%3A%5B%22-y%22%2C%22%40farflow%2Fquery-mcp%22%2C%22--redact-pii%22%5D%7D`
+- **VS Code / GitHub Copilot:** `vscode:mcp/install?%7B%22name%22%3A%22farflow-query%22%2C%22command%22%3A%22npx%22%2C%22args%22%3A%5B%22-y%22%2C%22%40farflow%2Fquery-mcp%22%2C%22--redact-pii%22%5D%7D`
 - **Claude Desktop (`.mcpb`):** Download `farflow-query.mcpb` from [Releases](https://github.com/farflow-io/farflow-query-mcp/releases/latest) and double-click to install.
 
 ### Claude Code
@@ -32,7 +38,21 @@ npx -y @farflow/query-mcp --redact-pii
 claude mcp add farflow-query -- npx -y @farflow/query-mcp --redact-pii
 ```
 
-### Cursor / Windsurf / Claude Desktop (`.mcp.json`)
+### OpenAI Codex CLI
+
+```bash
+codex mcp add farflow-query -- npx -y @farflow/query-mcp --redact-pii
+```
+
+### Gemini CLI
+
+Add `-s user` to register globally in `~/.gemini/settings.json` instead of the current project.
+
+```bash
+gemini mcp add farflow-query -- npx -y @farflow/query-mcp --redact-pii
+```
+
+### Cursor, Windsurf, Cline, Roo Code, Antigravity & Claude Desktop (`mcpServers` JSON)
 
 ```json
 {
@@ -44,6 +64,37 @@ claude mcp add farflow-query -- npx -y @farflow/query-mcp --redact-pii
   }
 }
 ```
+
+### VS Code & GitHub Copilot (`.vscode/mcp.json`)
+
+```json
+{
+  "servers": {
+    "farflow-query": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["-y", "@farflow/query-mcp", "--redact-pii"]
+    }
+  }
+}
+```
+
+### Zed (`settings.json`)
+
+```json
+{
+  "context_servers": {
+    "farflow-query": {
+      "command": "npx",
+      "args": ["-y", "@farflow/query-mcp", "--redact-pii"]
+    }
+  }
+}
+```
+
+### Any other stdio MCP client
+
+Works with **JetBrains AI Assistant / Junie**, **OpenCode**, **Kiro**, **Continue**, and any MCP client that supports local stdio. Configure command `npx` with args `["-y", "@farflow/query-mcp", "--redact-pii"]` (or invoke `farflow-query --mcp --redact-pii` directly).
 
 ## Available MCP Tools (8)
 

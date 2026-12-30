@@ -1,11 +1,15 @@
 {
   "name": "@farflow/query-mcp",
   "mcpName": "io.farflow/query",
-  "version": "1.1.0",
+  "version": "1.1.2",
   "description": "Zero-dependency stdio MCP launcher for the native Farflow Query database client (read-only by default, OS Keychain credentials, PII redaction, local audit log).",
   "type": "module",
   "license": "MIT",
   "homepage": "https://farflow.io/query/mcp.html",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/farflow-io/farflow-query-mcp.git"
+  },
   "bin": {
     "farflow-query-mcp": "bin/farflow-query-mcp.mjs"
   },
@@ -27,10 +31,12 @@
     "duckdb",
     "redis",
     "mongodb",
-    "farflow-query"
-  ],
-  "repository": {
-    "type": "git",
-    "url": "https://github.com/farflow-io/farflow-query-mcp.git"
-  }
+    "farflow-query",
+    "claude-code",
+    "codex",
+    "gemini-cli",
+    "cursor",
+    "vscode",
+    "zed"
+  ]
 }
